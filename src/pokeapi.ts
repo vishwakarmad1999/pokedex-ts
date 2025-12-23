@@ -40,6 +40,12 @@ export class PokeAPI {
     this.cache.add(location, resp);
     return resp;
   }
+
+  async catchPokemon(pokemonName: string): Promise<Pokemon> {
+    const pokemonURL = `${PokeAPI.baseURL}/pokemon/${pokemonName}`;
+    const resp = await fetch(pokemonURL);
+    return await resp.json();
+  }
 }
 
 export type LocationArea = {
