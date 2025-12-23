@@ -12,7 +12,7 @@ export function startREPL(state: State) {
 
   rl.prompt();
 
-  rl.on("line", (input) => {
+  rl.on("line", async (input) => {
     const cleaned = cleanInput(input);
     let cmd = "";
     if (cleaned.length > 0) {
@@ -22,7 +22,11 @@ export function startREPL(state: State) {
     if (!commands[cmd]) {
       console.log("Unknown command");
     } else {
-      commands[cmd].callback(state);
+      try {
+        await commands[cmd].callback(state);
+      } catch (err) {
+        console.log("error:", err);
+      }
     }
 
     rl.prompt();
