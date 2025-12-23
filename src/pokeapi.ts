@@ -1,5 +1,12 @@
+import { Cache } from "./pokecache.js";
+
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
+  cache: Cache;
+
+  constructor(interval: number) {
+    this.cache = new Cache(interval);
+  }
 
   async fetchLocations(pageURL: string): Promise<LocationArea> {
     if (!pageURL) {
@@ -11,8 +18,15 @@ export class PokeAPI {
         results: [],
       } as LocationArea;
     }
-    const resp = await fetch(pageURL);
-    return resp.json();
+
+    let resp = this.cache.get(pageURL);
+    if (resp) {
+      return resp;
+    }
+    resp = await fetch(pageURL);
+    resp = await resp.json();
+    this.cache.add(pageURL, resp);
+    return resp;
   }
 }
 

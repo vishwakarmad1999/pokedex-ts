@@ -49,7 +49,7 @@ export function initState(): State {
     },
   };
 
-  const pokeAPI = new PokeAPI();
+  const pokeAPI = new PokeAPI(10_000);
 
   return {
     rl,
