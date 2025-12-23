@@ -1,5 +1,4 @@
-import { createInterface } from "node:readline";
-import { getCommands } from "./get_commands.js";
+import { State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
   return input
@@ -8,14 +7,8 @@ export function cleanInput(input: string): string[] {
     .filter((s) => s);
 }
 
-const commands = getCommands();
-
-export function startREPL() {
-  const rl = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-    prompt: "Pokedex > ",
-  });
+export function startREPL(state: State) {
+  const { rl, commands } = state;
 
   rl.prompt();
 
@@ -29,7 +22,7 @@ export function startREPL() {
     if (!commands[cmd]) {
       console.log("Unknown command");
     } else {
-      commands[cmd].callback(commands);
+      commands[cmd].callback(state);
     }
 
     rl.prompt();
