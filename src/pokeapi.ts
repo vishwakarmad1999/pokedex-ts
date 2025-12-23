@@ -28,6 +28,18 @@ export class PokeAPI {
     this.cache.add(pageURL, resp);
     return resp;
   }
+
+  async exploreLocation(location: string): Promise<PokemonEncounters> {
+    let resp = this.cache.get(location);
+    if (resp) {
+      return resp;
+    }
+    const locationAreaURL = `${PokeAPI.baseURL}/location-area/${location}`;
+    resp = await fetch(locationAreaURL);
+    resp = await resp.json();
+    this.cache.add(location, resp);
+    return resp;
+  }
 }
 
 export type LocationArea = {
@@ -40,4 +52,16 @@ export type LocationArea = {
 export type Location = {
   name: string;
   url: string;
+};
+
+export type PokemonEncounters = {
+  pokemon_encounters: PokemonEncounter[];
+};
+
+export type PokemonEncounter = {
+  pokemon: Pokemon;
+};
+
+export type Pokemon = {
+  name: string;
 };
